@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise Rep Counter - Home</title>
+    <link
+      href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      .btn-giant {
+        font-size: 1.5rem !important;
+        padding: 1.2rem 2.5rem !important;
+        border-radius: 1.5rem !important;
+      }
+      .btn-giant i {
+        font-size: 1.3rem !important;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    {% include 'componants/navbar.html' %}
+    <!-- Main Content -->
+    <div class="container mt-2">
+      <div class="jumbotron bg-dark text-white p-5 rounded">
+        <div class="container">
+          <h1 class="display-4">Track Your Exercise Form</h1>
+          <p class="lead">
+            Count your reps and get real-time feedback on your exercise form
+            using advanced pose detection.
+          </p>
+          <a href="dashboard" class="btn btn-primary btn-lg mt-3">
+            <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+          </a>
+        </div>
+      </div>
+
+      <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+          <h2 class="mb-4">How It Works</h2>
+          <div class="accordion" id="howItWorksAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingOne">
+                <button
+                  class="accordion-button"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseOne"
+                  aria-expanded="true"
+                  aria-controls="collapseOne"
+                >
+                  <i class="fas fa-camera me-2"></i> Use your camera
+                </button>
+              </h2>
+              <div
+                id="collapseOne"
+                class="accordion-collapse collapse show"
+                aria-labelledby="headingOne"
+                data-bs-parent="#howItWorksAccordion"
+              >
+                <div class="accordion-body">
+                  Position your camera to capture your full body. Our app will
+                  track your movements in real-time using advanced pose
+                  detection technology.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingTwo">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseTwo"
+                  aria-expanded="false"
+                  aria-controls="collapseTwo"
+                >
+                  <i class="fas fa-dumbbell me-2"></i> Perform exercises
+                </button>
+              </h2>
+              <div
+                id="collapseTwo"
+                class="accordion-collapse collapse"
+                aria-labelledby="headingTwo"
+                data-bs-parent="#howItWorksAccordion"
+              >
+                <div class="accordion-body">
+                  Choose from different exercises like push-ups and squats. The
+                  app will count your reps automatically and provide audio
+                  feedback.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingThree">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseThree"
+                  aria-expanded="false"
+                  aria-controls="collapseThree"
+                >
+                  <i class="fas fa-check-circle me-2"></i> Get form feedback
+                </button>
+              </h2>
+              <div
+                id="collapseThree"
+                class="accordion-collapse collapse"
+                aria-labelledby="headingThree"
+                data-bs-parent="#howItWorksAccordion"
+              >
+                <div class="accordion-body">
+                  Receive real-time feedback on your form and posture. The app
+                  will detect common mistakes and provide guidance to improve
+                  your technique.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingFour">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseFour"
+                  aria-expanded="false"
+                  aria-controls="collapseFour"
+                >
+                  <i class="fas fa-save me-2"></i> Save and review
+                </button>
+              </h2>
+              <div
+                id="collapseFour"
+                class="accordion-collapse collapse"
+                aria-labelledby="headingFour"
+                data-bs-parent="#howItWorksAccordion"
+              >
+                <div class="accordion-body">
+                  After completing your exercise, save your results to track
+                  your progress over time. Teachers can review student
+                  performance and provide feedback.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 mt-4 mt-lg-0">
+          <div class="card">
+            <div class="card-body text-center p-5">
+              <i class="fas fa-laptop fa-4x text-primary mb-4"></i>
+              <h3 class="mb-3">Supported Exercises</h3>
+              <div class="row mt-4">
+                <div class="col-6">
+                  <div class="d-flex align-items-center mb-3">
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    <span>Push-ups</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="d-flex align-items-center mb-3">
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    <span>Squats</span>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+                <a
+                  href="exercise?type=pushup"
+                  class="btn btn-primary btn-giant"
+                >
+                  <i class="fas fa-play me-2"></i>Start Push-up
+                </a>
+                <a href="exercise?type=squat" class="btn btn-success btn-giant">
+                  <i class="fas fa-play me-2"></i>Start Squat
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="fas fa-camera fa-3x text-primary mb-3"></i>
+              <h3 class="card-title">Real-time Tracking</h3>
+              <p class="card-text">
+                Use your camera to track exercise reps in real-time with
+                immediate feedback on your form.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+              <h3 class="card-title">Form Feedback</h3>
+              <p class="card-text">
+                Get immediate feedback on your exercise form and posture to
+                avoid injuries.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="fas fa-chart-line fa-3x text-info mb-3"></i>
+              <h3 class="card-title">Track Progress</h3>
+              <p class="card-text">
+                Keep track of your exercise history and see your improvement
+                over time.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+  <!--
+      <div class="row mb-5">
+        <div class="col-12">
+          <h2 class="text-center mb-4">For Students and Teachers</h2>
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                  <h3 class="mb-0">
+                    <i class="fas fa-user-graduate me-2"></i>For Students
+                  </h3>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                      <i class="fas fa-check text-success me-2"></i>Track your
+                      exercise reps accurately
+                    </li>
+                    <li class="list-group-item">
+                      <i class="fas fa-check text-success me-2"></i>Get
+                      real-time form feedback
+                    </li>
+                    <li class="list-group-item">
+                      <i class="fas fa-check text-success me-2"></i>Hear audio
+                      cues for each rep
+                    </li>
+                    <li class="list-group-item">
+                      <i class="fas fa-check text-success me-2"></i>Submit your
+                      exercise results to your teacher
+                    </li>
+                    <li class="list-group-item">
+                      <i class="fas fa-check text-success me-2"></i>Review your
+                      exercise history
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-4">
+              <div class="card h-100">
+                <div class="card-header bg-info text-white">
+                  <h3 class="mb-0">
+                    <i class="fas fa-chalkboard-teacher me-2"></i>For Teachers
+                  </h3>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                      <i class="fas fa-check text-success me-2"></i>Monitor
+                      student exercise progress
+                    </li>
+                    <li class="list-group-item">
+                      <i class="fas fa-check text-success me-2"></i>Review
+                      student form and technique
+                    </li>
+                    <li class="list-group-item">
+                      <i class="fas fa-check text-success me-2"></i>Track
+                      improvement over time
+                    </li>
+                    <li class="list-group-item">
+                      <i class="fas fa-check text-success me-2"></i>Identify
+                      common form issues
+                    </li>
+                    <li class="list-group-item">
+                      <i class="fas fa-check text-success me-2"></i>Use the same
+                      features as students for demonstrations
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+ -->
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <h5><i class="fas fa-dumbbell me-2"></i>Exercise Rep Counter</h5>
+            <p>
+              Track your exercise reps and improve your form with real-time
+              feedback.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p>&copy; 2025 Exercise Rep Counter. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

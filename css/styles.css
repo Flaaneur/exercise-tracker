@@ -1,0 +1,68 @@
+/* General Styling */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    flex: 1;
+}
+
+footer {
+    margin-top: auto;
+}
+
+/* Exercise Page Styling */
+.exercise-container {
+    background-color: #343a40;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.rep-count-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.feedback-display {
+    border-left: 5px solid;
+    padding-left: 15px;
+}
+
+.feedback-display.error {
+    border-color: var(--bs-danger);
+}
+
+.feedback-display.warning {
+    border-color: var(--bs-warning);
+}
+
+.feedback-display.success {
+    border-color: var(--bs-success);
+}
+
+/* Dashboard Styling */
+.stat-card {
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card .stat-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.stat-card .stat-label {
+    color: var(--bs-gray-600);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}

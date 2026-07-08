@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise Rep Counter - Exercise</title>
+    <link
+      href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      #video-container {
+        position: relative;
+        margin: 0 auto;
+        max-width: 800px;
+      }
+
+      #video-container video,
+      #video-container img,
+      #video-container canvas {
+        width: 100%;
+        max-height: 600px;
+        background-color: #343a40;
+      }
+
+      #pose-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      .rep-counter {
+        position: static;
+        top: 20px;
+        right: 20px;
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      .form-feedback {
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 10px;
+        border-radius: 10px;
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+        max-width: 90%;
+      }
+
+      .camera-controls {
+        margin: 20px 0;
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      .instruction-card {
+        margin-bottom: 20px;
+      }
+
+      .upload-container {
+        border: 2px dashed #6c757d;
+        border-radius: 5px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .upload-container:hover {
+        border-color: #007bff;
+      }
+
+      .tab-content {
+        padding: 20px 0;
+      }
+      #video-container {
+        position: relative;
+        margin: 0 auto;
+        max-width: 800px;
+        /* Ensure container keeps height of image */
+        min-height: 480px;
+      }
+
+      #video-container img {
+        display: block;
+        width: 100%;
+        max-height: 600px;
+        background-color: #343a40;
+        position: relative;
+        z-index: 1;
+      }
+
+      #pose-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100% !important;
+        height: 100% !important;
+        z-index: 2;
+      }
+      #video-container {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+        margin: 0 auto;
+        max-width: 900px;
+        min-height: 480px;
+      }
+      #webcam {
+        flex-shrink: 0;
+        width: 640px;
+        height: 640px;
+        object-fit: cover;
+        background-color: #343a40;
+        border-radius: 10px;
+        border: 2px solid #222;
+        display: block;
+      }
+      .rep-counter {
+        min-width: 220px;
+        max-width: 260px;
+        flex-shrink: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 18px 20px;
+        border-radius: 10px;
+        font-size: 20px;
+        font-weight: bold;
+        margin-left: 0;
+        margin-top: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        position: relative;
+        z-index: 3;
+      }
+      .webcam-error {
+        border: 4px solid #ff3333 !important;
+        box-shadow: 0 0 16px 4px #ff3333;
+        transition: border 0.2s, box-shadow 0.2s;
+      }
+      .rep-counter-upload {
+        display: block;
+        margin: 0;
+      }
+      .sound-toggle-btn {
+        background: #f8f9fa;
+        border: none;
+        border-radius: 50%;
+        padding: 7px 12px;
+        font-size: 1.2rem;
+        color: #007bff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+        outline: none;
+      }
+      .sound-toggle-btn:hover,
+      .sound-toggle-btn:focus {
+        background: #e2e6ea;
+        color: #0056b3;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    {% include 'componants/navbar.html' %}
+    <!-- Main Content -->
+    <div class="container mt-4 mb-5">
+      <h1 class="mb-4"><span id="exercise-title">Exercise</span></h1>
+
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <ul class="nav nav-tabs" id="exerciseTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="camera-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#camera"
+                type="button"
+                role="tab"
+                aria-controls="camera"
+                aria-selected="true"
+              >
+                <i class="fas fa-camera me-2"></i>Camera
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="upload-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#upload"
+                type="button"
+                role="tab"
+                aria-controls="upload"
+                aria-selected="false"
+              >
+                <i class="fas fa-upload me-2"></i>Upload Video
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="instructions-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#instructions"
+                type="button"
+                role="tab"
+                aria-controls="instructions"
+                aria-selected="false"
+              >
+                <i class="fas fa-info-circle me-2"></i>Instructions
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content" id="exerciseTabContent">
+            <!-- Camera Tab -->
+            <div
+              class="tab-pane fade show active"
+              id="camera"
+              role="tabpanel"
+              aria-labelledby="camera-tab"
+            >
+              <button id="enableSound" class="sound-toggle-btn">
+                <i class="fas fa-volume-mute"></i>
+              </button>
+              <div class="row">
+                <div class="col-12">
+                  <div
+                    id="video-container"
+                    class="mb-4"
+                    style="display: flex; align-items: flex-start; gap: 24px"
+                  >
+                    <img id="webcam" style="flex-shrink: 0; display: flex" />
+                    <button
+                      id="fullscreen-btn"
+                      class="btn btn-dark"
+                      style="
+                        position: absolute;
+                        top: 16px;
+                        right: 16px;
+                        z-index: 10;
+                      "
+                    >
+                      <i class="fas fa-expand"></i>
+                    </button>
+                    <div class="rep-counter">
+                      <p>
+                        <strong>Duration:</strong>
+                        <span id="session-duration">0</span> seconds
+                      </p>
+                      <p>
+                        <strong>Rep Count:</strong>
+                        <span id="rep_count">0</span>
+                      </p>
+                      <div id="info-pushup" class="info">
+                        <p>
+                          <strong>Elbow Angle:</strong>
+                          <span id="elbow_angle">0</span>
+                        </p>
+                        <p>
+                          <strong>Back Angle:</strong>
+                          <span id="scrim_back">0</span>
+                        </p>
+                        <p>
+                          <strong>Push Stage:</strong>
+                          <span id="push_stage">-</span>
+                        </p>
+                        <p>
+                          <strong>Back Stage:</strong>
+                          <span id="back_stage">-</span>
+                        </p>
+                      </div>
+                      <div id="info-squat">
+                        <p>
+                          <strong>Knee Angle:</strong>
+                          <span id="knee_angle_squat">-</span>
+                        </p>
+                        <p>
+                          <strong>Hip Angle:</strong>
+                          <span id="hip_angle_squat">-</span>
+                        </p>
+                        <p>
+                          <strong>Stage:</strong>
+                          <span id="squat_stage_squat">-</span>
+                        </p>
+                      </div>
+                    </div>
+                    <div
+                      class="form-feedback"
+                      id="form-feedback"
+                      style="display: none"
+                    >
+                      <span id="feedback-text"></span>
+                    </div>
+                  </div>
+
+                  <div class="camera-controls">
+                    <input
+                      type="number"
+                      id="target-reps"
+                      min="1"
+                      placeholder="Target reps"
+                      style="width: 120px; margin-right: 8px"
+                    />
+                    <button
+                      id="set-target-btn"
+                      class="btn btn-secondary"
+                      type="button"
+                    >
+                      Set Target
+                    </button>
+                    <button id="start-button" class="btn btn-primary">
+                      <i class="fas fa-play me-2"></i>Start
+                    </button>
+                    <button id="stop-button" class="btn btn-danger" disabled>
+                      <i class="fas fa-stop me-2"></i>Stop
+                    </button>
+
+                    <button
+                      id="reset-button"
+                      class="btn btn-warning"
+                      style="display: none"
+                      disabled
+                    >
+                      <i class="fas fa-redo me-2"></i>Reset
+                    </button>
+                    <button id="submit-button" class="btn btn-success" disabled>
+                      <i class="fas fa-check me-2"></i>Submit Results
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upload Tab -->
+            <div
+              class="tab-pane fade"
+              id="upload"
+              role="tabpanel"
+              aria-labelledby="upload-tab"
+            >
+              <div
+                id="upload-spinner"
+                style="display: none; text-align: center; margin: 20px 0"
+              >
+                <div
+                  class="spinner-border text-primary"
+                  style="width: 4rem; height: 4rem"
+                  role="status"
+                >
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+                <div class="mt-2 text-primary">
+                  Processing video, please wait...
+                </div>
+              </div>
+              <div
+                id="video-preview-container-upload"
+                class="mt-4"
+                style="display: none"
+              >
+                <div class="card">
+                  <div class="card-header">Processed Video Preview</div>
+                  <div
+                    class="card-body d-flex justify-content-center align-items-center"
+                    style="gap: 32px"
+                  >
+                    <video
+                      id="video-preview-upload"
+                      src="/uploads/processed_pushup.mp4"
+                      controls
+                      style="
+                        width: 460px;
+                        max-width: 100%;
+                        border-radius: 10px;
+                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+                      "
+                    ></video>
+                    <div
+                      class="rep-counter-upload"
+                      style="
+                        min-width: 220px;
+                        max-width: 260px;
+                        background: rgba(0, 0, 0, 0.7);
+                        color: white;
+                        padding: 18px 20px;
+                        border-radius: 10px;
+                        font-size: 20px;
+                        font-weight: bold;
+                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                      "
+                    >
+                      <!-- Pushup Info -->
+                      <div
+                        id="info-pushup-upload"
+                        class="info"
+                        style="display: none"
+                      >
+                        <p>
+                          <strong>Rep Count:</strong>
+                          <span id="rep_count_pushup_upload">0</span>
+                        </p>
+                        <p>
+                          <strong>Elbow Angle:</strong>
+                          <span id="elbow_angle_upload">0</span>
+                        </p>
+                        <p>
+                          <strong>Back Angle:</strong>
+                          <span id="scrim_back_upload">0</span>
+                        </p>
+                        <p>
+                          <strong>Push Stage:</strong>
+                          <span id="push_stage_upload">-</span>
+                        </p>
+                        <p>
+                          <strong>Back Stage:</strong>
+                          <span id="back_stage_upload">-</span>
+                        </p>
+                      </div>
+                      <!-- Squat Info -->
+                      <div id="info-squat-upload" style="display: none">
+                        <p>
+                          <strong>Rep Count:</strong>
+                          <span id="rep_count_squat_upload">0</span>
+                        </p>
+                        <p>
+                          <strong>Knee Angle:</strong>
+                          <span id="knee_angle_upload">-</span>
+                        </p>
+                        <p>
+                          <strong>Hip Angle:</strong>
+                          <span id="hip_angle_upload">-</span>
+                        </p>
+                        <p>
+                          <strong>Stage:</strong>
+                          <span id="squat_stage_upload">-</span>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="alert alert-info mb-4">
+                    <i class="fas fa-info-circle me-2"></i>Upload a video of
+                    yourself performing the exercise. The video should clearly
+                    show your full body.
+                  </div>
+
+                  <div class="upload-container" id="upload-container">
+                    <i
+                      class="fas fa-cloud-upload-alt fa-3x mb-3 text-muted"
+                    ></i>
+                    <h4>Drag and drop your video file here</h4>
+                    <p class="text-muted">or click to browse your files</p>
+                    <form id="upload-form" enctype="multipart/form-data">
+                      <input
+                        type="file"
+                        name="video"
+                        accept="video/*"
+                        required
+                      />
+                      <!--
+                      <select name="type">
+                        <option value="pushup">Pushup</option>
+                        <option value="squat">Squat</option>
+                      </select>
+                      -->
+                      <button type="submit">Upload</button>
+                    </form>
+                  </div>
+
+                  <div
+                    id="video-preview-container"
+                    class="mt-4"
+                    style="display: none"
+                  >
+                    <div class="card">
+                      <div class="card-header">
+                        <h4 class="mb-0">Video Preview</h4>
+                      </div>
+                      <div class="card-body">
+                        <video
+                          id="uploaded-video"
+                          controls
+                          class="w-100"
+                        ></video>
+                        <div class="d-flex justify-content-center mt-3">
+                          <button
+                            id="process-video-button"
+                            class="btn btn-primary"
+                          >
+                            <i class="fas fa-play me-2"></i>Process Video
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Instructions Tab -->
+            <div
+              class="tab-pane fade"
+              id="instructions"
+              role="tabpanel"
+              aria-labelledby="instructions-tab"
+            >
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="card instruction-card">
+                    <div class="card-header bg-primary text-white">
+                      <h4 class="mb-0">How to Perform a Proper Push-up</h4>
+                    </div>
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-6">
+                          <h5>Correct Form:</h5>
+                          <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                              <i class="fas fa-check text-success me-2"></i
+                              >Start in a plank position with hands slightly
+                              wider than shoulder-width apart
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-check text-success me-2"></i>Keep
+                              your body in a straight line from head to heels
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-check text-success me-2"></i
+                              >Lower your chest to the floor by bending your
+                              elbows
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-check text-success me-2"></i>Keep
+                              elbows at about a 45-degree angle to your body
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-check text-success me-2"></i>Push
+                              back up to the starting position
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="col-md-6">
+                          <h5>Common Mistakes:</h5>
+                          <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                              <i class="fas fa-times text-danger me-2"></i
+                              >Sagging or arching your back
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-times text-danger me-2"></i>Not
+                              going through the full range of motion
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-times text-danger me-2"></i
+                              >Flaring elbows out too wide
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-times text-danger me-2"></i
+                              >Letting your head drop forward
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-times text-danger me-2"></i
+                              >Holding your breath
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="card instruction-card">
+                    <div class="card-header bg-success text-white">
+                      <h4 class="mb-0">How to Perform a Proper Squat</h4>
+                    </div>
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-6">
+                          <h5>Correct Form:</h5>
+                          <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                              <i class="fas fa-check text-success me-2"></i
+                              >Stand with feet shoulder-width apart, toes
+                              slightly turned out
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-check text-success me-2"></i>Keep
+                              your chest up and back straight
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-check text-success me-2"></i>Bend
+                              your knees and lower your hips as if sitting in a
+                              chair
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-check text-success me-2"></i>Keep
+                              knees in line with toes (not collapsing inward)
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-check text-success me-2"></i
+                              >Lower until thighs are parallel to the ground (or
+                              as low as comfortable)
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-check text-success me-2"></i>Push
+                              through your heels to return to standing
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="col-md-6">
+                          <h5>Common Mistakes:</h5>
+                          <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                              <i class="fas fa-times text-danger me-2"></i>Knees
+                              collapsing inward
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-times text-danger me-2"></i>Not
+                              squatting deep enough
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-times text-danger me-2"></i
+                              >Rounding your back
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-times text-danger me-2"></i
+                              >Rising onto your toes
+                            </li>
+                            <li class="list-group-item">
+                              <i class="fas fa-times text-danger me-2"></i
+                              >Letting knees extend past toes too far
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div
+      class="modal fade"
+      id="success-modal"
+      tabindex="-1"
+      aria-labelledby="success-modal-label"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title" id="success-modal-label">
+              <i class="fas fa-check-circle me-2"></i>Exercise Complete!
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="text-center mb-4">
+              <i class="fas fa-medal fa-5x text-warning mb-3"></i>
+              <h4>Great Job!</h4>
+              <p class="lead">
+                You've completed <span id="modal-rep-count">0</span> reps with a
+                form score of <span id="modal-form-score">85%</span>.
+              </p>
+            </div>
+            <div class="card mb-3">
+              <div class="card-header">
+                <h5 class="mb-0">Form Feedback</h5>
+              </div>
+              <div class="card-body">
+                <ul
+                  class="list-group list-group-flush"
+                  id="modal-feedback-list"
+                >
+                  <li class="list-group-item text-success">
+                    <i class="fas fa-check-circle me-2"></i>Good depth on most
+                    reps
+                  </li>
+                  <li class="list-group-item text-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Watch your
+                    back position on deeper reps
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <a href="dashboard.html" class="btn btn-primary"
+              >Return to Dashboard</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <h5><i class="fas fa-dumbbell me-2"></i>Exercise Rep Counter</h5>
+            <p>
+              Track your exercise reps and improve your form with real-time
+              feedback.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p>&copy; 2025 Exercise Rep Counter. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/exercise.js"></script>
+    <script>
+      const webcam = document.getElementById("webcam");
+      const startButton = document.getElementById("start-button");
+      const stopButton = document.getElementById("stop-button");
+      const submitButton = document.getElementById("submit-button");
+      const resetButton = document.getElementById("reset-button");
+      let videoStreamActive = false;
+      let streamUrl = null;
+      let updateInfoInterval = null;
+
+      let targetReps = null;
+      let sessionStartTime = null;
+      let durationInterval = null;
+      let elapsedDuration = 0;
+      let ttsEnabled = false;
+      const enableSoundBtn = document.getElementById("enableSound");
+      enableSoundBtn.addEventListener("click", () => {
+        ttsEnabled = !ttsEnabled;
+        if (ttsEnabled === false) {
+          window.speechSynthesis.cancel();
+        }
+        enableSoundBtn.innerHTML = ttsEnabled
+          ? '<i class="fas fa-volume-up"></i>'
+          : '<i class="fas fa-volume-mute"></i>';
+      });
+      document
+        .getElementById("set-target-btn")
+        .addEventListener("click", () => {
+          const val = parseInt(document.getElementById("target-reps").value);
+          if (Number.isFinite(val) && val > 0) {
+            targetReps = val;
+            document.getElementById("target-reps").disabled = true;
+            document.getElementById("set-target-btn").disabled = true;
+            // Optionally, show a message
+            alert(`Target set to ${targetReps} reps`);
+          } else {
+            alert("Please enter a valid target rep count.");
+          }
+        });
+      // Reset target on reset or stop
+      function resetTargetInput() {
+        targetReps = null;
+        document.getElementById("target-reps").disabled = false;
+        document.getElementById("set-target-btn").disabled = false;
+        document.getElementById("target-reps").value = "";
+      }
+      startButton.addEventListener("click", () => {
+        if (!videoStreamActive) {
+          const params = new URLSearchParams(window.location.search);
+          const type = params.get("type") || "pushup";
+          streamUrl = `/video?type=${type}`; // Flask streaming endpoint
+          // Try to fetch the stream URL to check login
+
+          webcam.src = streamUrl;
+
+          webcam.style.display = "block";
+          startButton.disabled = true;
+          stopButton.disabled = false;
+
+          updateInfoInterval = setInterval(updateInfo, 100);
+          // Start timer only when webcam image loads
+          elapsedDuration = 0; // Reset duration
+          document.getElementById("session-duration").textContent = "0";
+          webcam.onload = function () {
+            sessionStartTime = Date.now();
+            durationInterval = setInterval(() => {
+              if (sessionStartTime !== null) {
+                const seconds = Math.floor(
+                  (elapsedDuration + (Date.now() - sessionStartTime)) / 1000
+                );
+                document.getElementById("session-duration").textContent =
+                  seconds;
+              }
+            }, 1000);
+            videoStreamActive = true;
+            webcam.onload = null;
+          };
+        }
+      });
+
+      stopButton.addEventListener("click", async () => {
+        if (videoStreamActive) {
+          // Call backend to release camera
+          await fetch("/stop-camera");
+
+          // Stop updating the image by clearing src
+          webcam.src = "";
+          //webcam.style.display = "none";
+          // Stop updateInfo interval
+          clearInterval(updateInfoInterval);
+          updateInfoInterval = null;
+
+          resetTargetInput();
+          if (sessionStartTime !== null) {
+            elapsedDuration += Date.now() - sessionStartTime;
+            sessionStartTime = null;
+          }
+          clearInterval(durationInterval);
+          durationInterval = null;
+          stopButton.disabled = true;
+          submitButton.disabled = false;
+          videoStreamActive = false;
+          setTimeout(() => {
+            startButton.disabled = false;
+          }, 20000); //
+        }
+      });
+      // In your resetButton handler, add:
+      resetButton.addEventListener("click", () => {
+        resetTargetInput();
+        clearInterval(durationInterval);
+        durationInterval = null;
+        sessionStartTime = null;
+        elapsedDuration = 0;
+        document.getElementById("session-duration").textContent = "0";
+      });
+      submitButton.addEventListener("click", async () => {
+        if (!videoStreamActive) {
+          // Save session data to backend
+          const params = new URLSearchParams(window.location.search);
+          const type = params.get("type") || "pushup";
+          // Get the latest rep count from the UI
+          const repCount =
+            parseInt(document.getElementById("rep_count").textContent) || 0;
+
+          // Calculate total duration in seconds
+          let totalDuration = elapsedDuration;
+          if (sessionStartTime !== null) {
+            totalDuration += Date.now() - sessionStartTime;
+          }
+          const durationSeconds = parseInt(totalDuration / 1000);
+          try {
+            const response = await fetch("/save-session", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                exercise_type: type,
+                rep_count: repCount,
+                timestamp: new Date().toISOString(),
+                duration: durationSeconds,
+              }),
+            });
+            const data = await response.json();
+            if (!response.ok) {
+              alert(
+                data.error || "An error occurred while saving your session."
+              );
+              return;
+            }
+            // Success: you can show a modal or redirect here if you want
+            alert("Session saved successfully!");
+          } catch (err) {
+            alert("Network error. Please try again.");
+          }
+        }
+      });
+
+      let lastRepCount = 0;
+      async function checkLogin() {
+        // You can use any endpoint that requires login and returns 401 if not logged in
+        const response = await fetch("/exercise-info");
+        if (response.status === 401) {
+          alert("Please log in before submitting your video.");
+          window.location.href = "/login"; // Optionally redirect to login page
+          return false;
+        }
+        return true;
+      }
+      function speakNumber(number) {
+        const utter = new SpeechSynthesisUtterance(number.toString());
+        utter.lang = "vi-VN"; // Vietnamese language code
+        window.speechSynthesis.speak(utter);
+      }
+      // Add these variables at the top of your script
+      let backWarningStart = null;
+      let backWarningUttered = false;
+      let squatDeepWarning = null;
+      let lastSquatTooDeepUtter = false;
+      function updateInfo() {
+        fetch("/exercise-info")
+          .then((response) => response.json())
+          .then((data) => {
+            const repCount = data.rep_count ?? 0;
+            const params = new URLSearchParams(window.location.search);
+            const type = params.get("type") || "pushup";
+            if (type === "pushup") {
+              document.getElementById("rep_count").textContent =
+                Number.isFinite(data.rep_count)
+                  ? Math.round(data.rep_count)
+                  : 0;
+              document.getElementById("elbow_angle").textContent =
+                Number.isFinite(data.elbow_angle)
+                  ? Math.round(data.elbow_angle)
+                  : 0;
+              document.getElementById("scrim_back").textContent =
+                Number.isFinite(data.scrim_back)
+                  ? Math.round(data.scrim_back)
+                  : 0;
+              document.getElementById("push_stage").textContent =
+                data.push_stage ?? "-";
+              document.getElementById("back_stage").textContent =
+                data.back_stage ?? "-";
+
+              // Inside your updateInfo() function, after updating back_stage:
+              if (data.back_stage === "Lưng cong - Hãy giữ lưng thẳng") {
+                if (!backWarningStart) {
+                  backWarningStart = Date.now();
+                  backWarningUttered = false;
+                } else if (
+                  !backWarningUttered &&
+                  ttsEnabled &&
+                  Date.now() - backWarningStart >= 3000
+                ) {
+                  // 5 seconds have passed
+                  const utter = new SpeechSynthesisUtterance(
+                    "Keep your back straight"
+                  );
+                  utter.lang = "en-US";
+                  window.speechSynthesis.speak(utter);
+                  backWarningUttered = true;
+                }
+              } else {
+                // Reset if back is straight or stage changes
+                backWarningStart = null;
+                backWarningUttered = false;
+              }
+              if (!data.is_whole_body_in_frame && ttsEnabled) {
+                // Only speak if not already speaking
+                warningBodyInFrame();
+              }
+              if (!data.is_pushup) {
+                document.getElementById("webcam").classList.add("webcam-error");
+                // Only beep if camera is running
+                if (videoStreamActive && ttsEnabled) {
+                  Beep();
+                }
+              } else {
+                document
+                  .getElementById("webcam")
+                  .classList.remove("webcam-error");
+              }
+            } else if (type === "squat") {
+              console.log(data);
+              document.getElementById("rep_count").textContent =
+                Number.isFinite(data.rep_count)
+                  ? Math.round(data.rep_count)
+                  : 0;
+              document.getElementById("knee_angle_squat").textContent =
+                Number.isFinite(data.knee_angle)
+                  ? Math.round(data.knee_angle)
+                  : "-";
+              document.getElementById("hip_angle_squat").textContent =
+                Number.isFinite(data.hip_angle)
+                  ? Math.round(data.hip_angle)
+                  : "-";
+              document.getElementById("squat_stage_squat").textContent =
+                data.squat_stage ?? "-";
+              if (!data.is_whole_body_in_frame && ttsEnabled) {
+                // Only speak if not already speaking
+                warningBodyInFrame();
+              }
+
+              if (data.squat_too_deep === true) {
+                if (!squatDeepWarning) {
+                  squatDeepWarning = Date.now();
+                  lastSquatTooDeepUtter = false;
+                } else if (
+                  !lastSquatTooDeepUtter &&
+                  ttsEnabled &&
+                  Date.now() - squatDeepWarning >= 1
+                ) {
+                  // 5 seconds have passed
+                  const utter = new SpeechSynthesisUtterance(
+                    "Knee too deep - Keep your knees above your toes"
+                  );
+                  utter.lang = "en-US";
+                  window.speechSynthesis.speak(utter);
+                  lastSquatTooDeepUtter = true;
+                }
+              } else {
+                // Reset if back is straight or stage changes
+                squatDeepWarning = null;
+                lastSquatTooDeepUtter = false;
+              }
+              if (!data.is_squat) {
+                document.getElementById("webcam").classList.add("webcam-error");
+                // Only beep if camera is running
+                if (videoStreamActive && ttsEnabled) {
+                  //Beep();
+                }
+              } else {
+                document
+                  .getElementById("webcam")
+                  .classList.remove("webcam-error");
+              }
+            }
+
+            // Speak out loud if rep count changed
+            if (repCount !== lastRepCount) {
+              if (ttsEnabled) {
+                speakNumber(repCount);
+              }
+
+              lastRepCount = repCount;
+            }
+            if (targetReps && repCount >= targetReps && videoStreamActive) {
+              if (ttsEnabled) {
+                // Speak the target reached message
+                const utter = new SpeechSynthesisUtterance(
+                  `Target reached , stop exercise`
+                );
+                utter.lang = "en-US";
+                window.speechSynthesis.speak(utter);
+              }
+              stopButton.click();
+              resetButton.disabled = false;
+
+              // Optionally, show a message or play a sound
+              // alert("Target reps reached!");
+            }
+          });
+      }
+
+      function warningBodyInFrame() {
+        // Only warn if camera is running
+        if (
+          videoStreamActive &&
+          ttsEnabled &&
+          (!window.lastFrameWarningTime ||
+            Date.now() - window.lastFrameWarningTime > 3000)
+        ) {
+          const utter = new SpeechSynthesisUtterance(
+            "Please keep your whole body in the frame"
+          );
+          utter.lang = "en-US";
+          window.speechSynthesis.speak(utter);
+          window.lastFrameWarningTime = Date.now();
+        }
+      }
+      function Beep() {
+        // Only beep if camera is running
+        if (
+          videoStreamActive &&
+          ttsEnabled &&
+          (!window.lastBeepTime || Date.now() - window.lastBeepTime > 500)
+        ) {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const oscillator = ctx.createOscillator();
+          oscillator.type = "sine";
+          oscillator.frequency.value = 600; // Hz
+          oscillator.connect(ctx.destination);
+          oscillator.start();
+          oscillator.stop(ctx.currentTime + 0.15); // short beep
+          window.lastBeepTime = Date.now();
+        }
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const type = params.get("type");
+      const info_pushup = document.getElementById("info-pushup");
+      const info_squat = document.getElementById("info-squat");
+      const info_pushup_upload = document.getElementById("info-pushup-upload");
+      const info_squat_upload = document.getElementById("info-squat-upload");
+      if (type === "pushup") {
+        info_pushup.style.display = "block";
+        info_squat.style.display = "none";
+        info_pushup_upload.style.display = "block";
+        info_squat_upload.style.display = "none";
+      } else if (type === "squat") {
+        info_pushup.style.display = "none";
+        info_squat.style.display = "block";
+        info_pushup_upload.style.display = "none";
+        info_squat_upload.style.display = "block";
+      } else {
+        info_pushup.style.display = "none";
+        info_squat.style.display = "none";
+      }
+
+      let frameResults = [];
+      let videoFps = 30; // Default, will be updated from backend if provided
+
+      document.getElementById("upload-form").onsubmit = async function (e) {
+        e.preventDefault();
+        const spinner = document.getElementById("upload-spinner");
+        document.getElementById(
+          "video-preview-container-upload"
+        ).style.display = "none";
+        spinner.style.display = "block"; // Show spinner
+
+        const formData = new FormData(this);
+        const params = new URLSearchParams(window.location.search);
+        const type = params.get("type") || "pushup";
+        const res = await fetch(`/upload-video?type=${type}`, {
+          method: "POST",
+          body: formData,
+        });
+        const data = await res.json();
+        spinner.style.display = "none"; // Hide spinner
+        if (data.video_url) {
+          document.getElementById(
+            "video-preview-container-upload"
+          ).style.display = "block";
+          const video = document.getElementById("video-preview-upload");
+          video.src = data.video_url;
+          frameResults = Array.isArray(data.results) ? data.results : [];
+          // If backend sends fps, use it
+          if (data.fps) videoFps = data.fps;
+
+          // Show first frame's info
+          if (frameResults.length > 0) updateInfoByFrame(0);
+
+          // Update info as video plays
+          video.ontimeupdate = function () {
+            if (!frameResults.length) return;
+            const frameIdx = Math.floor(video.currentTime * videoFps);
+            updateInfoByFrame(frameIdx);
+          };
+        }
+      };
+      function enableSpeech() {
+        // Dummy speech to unlock permissions
+        const utter = new SpeechSynthesisUtterance("Speech enabled");
+        window.speechSynthesis.speak(utter);
+      }
+      function updateInfoByFrame(idx) {
+        const params = new URLSearchParams(window.location.search);
+        const type = params.get("type");
+        const info = frameResults[Math.min(idx, frameResults.length - 1)];
+        if (!frameResults.length) return;
+        if (type === "pushup") {
+          document.getElementById("rep_count_pushup_upload").textContent =
+            Number.isFinite(info.rep_count) ? Math.round(info.rep_count) : 0;
+          document.getElementById("elbow_angle_upload").textContent =
+            Number.isFinite(info.elbow_angle)
+              ? Math.round(info.elbow_angle)
+              : "-";
+          document.getElementById("scrim_back_upload").textContent =
+            Number.isFinite(info.scrim_back)
+              ? Math.round(info.scrim_back)
+              : "-";
+          document.getElementById("push_stage_upload").textContent =
+            info.push_stage ?? "-";
+          document.getElementById("back_stage_upload").textContent =
+            info.back_stage ?? "-";
+        } else if (type === "squat") {
+          // For squat upload
+          document.getElementById("rep_count_squat_upload").textContent =
+            Number.isFinite(info.rep_count) ? Math.round(info.rep_count) : 0;
+          document.getElementById("knee_angle_upload").textContent =
+            Number.isFinite(info.knee_angle)
+              ? Math.round(info.knee_angle)
+              : "-";
+          document.getElementById("hip_angle_upload").textContent =
+            Number.isFinite(info.hip_angle) ? Math.round(info.hip_angle) : "-";
+          document.getElementById("squat_stage_upload").textContent =
+            info.squat_stage ?? "-";
+        }
+      }
+      document
+        .getElementById("fullscreen-btn")
+        .addEventListener("click", function () {
+          const webcam = document.getElementById("webcam");
+          if (webcam.requestFullscreen) {
+            webcam.requestFullscreen();
+          } else if (webcam.webkitRequestFullscreen) {
+            // Safari
+            webcam.webkitRequestFullscreen();
+          } else if (webcam.msRequestFullscreen) {
+            // IE11
+            webcam.msRequestFullscreen();
+          }
+        });
+    </script>
+  </body>
+</html>

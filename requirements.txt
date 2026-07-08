@@ -1,0 +1,9 @@
+Flask
+opencv-python
+pymongo
+numpy
+mediapipe
+Werkzeug
+Pillow
+pandas
+joblib

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise Rep Counter - Sign Up</title>
+    <link
+      href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      .signup-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        /* Remove padding for perfect centering */
+        padding: 0;
+      }
+
+      .signup-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        padding: 2rem;
+        width: 100%;
+        max-width: 450px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+
+      .signup-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .signup-header h1 {
+        color: white;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .signup-header p {
+        color: rgba(255, 255, 255, 0.8);
+        margin: 0;
+      }
+
+      .form-control {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        border-radius: 10px;
+      }
+
+      .form-control:focus {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.5);
+        color: white;
+        box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+      }
+
+      .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .form-select {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        border-radius: 10px;
+      }
+
+      .form-select:focus {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.5);
+        color: white;
+        box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+      }
+
+      .form-select option {
+        background: #343a40;
+        color: white;
+      }
+
+      .btn-signup {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .btn-signup:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .social-signup {
+        display: none;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .btn-social {
+        width: 100%;
+        margin-bottom: 0.5rem;
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 500;
+      }
+
+      .login-link {
+        text-align: center;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .login-link a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .login-link a:hover {
+        text-decoration: underline;
+      }
+
+      .password-strength {
+        height: 4px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 2px;
+        margin-top: 5px;
+        overflow: hidden;
+      }
+
+      .password-strength-bar {
+        height: 100%;
+        transition: all 0.3s;
+        border-radius: 2px;
+      }
+
+      .strength-weak {
+        background: #dc3545;
+        width: 25%;
+      }
+      .strength-fair {
+        background: #fd7e14;
+        width: 50%;
+      }
+      .strength-good {
+        background: #ffc107;
+        width: 75%;
+      }
+      .strength-strong {
+        background: #28a745;
+        width: 100%;
+      }
+
+      .form-check-input:checked {
+        background-color: #667eea;
+        border-color: #667eea;
+      }
+
+      .text-white-50 {
+        color: rgba(255, 255, 255, 0.5) !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="signup-container">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-8 col-lg-6">
+            <div class="signup-card">
+              <div class="signup-header">
+                <i class="fas fa-dumbbell fa-3x text-white mb-3"></i>
+                <h1>Join Us Today</h1>
+                <p>
+                  Create your account and start tracking your fitness journey
+                </p>
+              </div>
+
+              <form id="signupForm">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="firstName" class="form-label text-white"
+                      >First Name</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="firstName"
+                      placeholder="John"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="lastName" class="form-label text-white"
+                      >Last Name</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="lastName"
+                      placeholder="Doe"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="email" class="form-label text-white"
+                    >Email Address</label
+                  >
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    placeholder="john.doe@example.com"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="userRole" class="form-label text-white"
+                    >I am a...</label
+                  >
+                  <select class="form-select" id="userRole" required>
+                    <option value="">Choose your role</option>
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher/Instructor</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="password" class="form-label text-white"
+                    >Password</label
+                  >
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="password"
+                    placeholder="Create a strong password"
+                    required
+                  />
+                  <div class="password-strength">
+                    <div class="password-strength-bar" id="strengthBar"></div>
+                  </div>
+                  <small class="text-white-50"
+                    >Password must be at least 8 characters long</small
+                  >
+                </div>
+
+                <div class="mb-3">
+                  <label for="confirmPassword" class="form-label text-white"
+                    >Confirm Password</label
+                  >
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    required
+                  />
+                  <div id="passwordMatch" class="small mt-1"></div>
+                </div>
+
+                <div class="mb-3 form-check">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="agreeTerms"
+                    required
+                  />
+                  <label class="form-check-label text-white" for="agreeTerms">
+                    I agree to the
+                    <a href="#" class="text-white">Terms of Service</a> and
+                    <a href="#" class="text-white">Privacy Policy</a>
+                  </label>
+                </div>
+
+                <div class="mb-3 form-check">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="newsletter"
+                  />
+                  <label class="form-check-label text-white" for="newsletter">
+                    Send me fitness tips and updates via email
+                  </label>
+                </div>
+
+                <button
+                  type="submit"
+                  class="btn btn-signup btn-primary w-100"
+                  disabled
+                >
+                  <i class="fas fa-user-plus me-2"></i>Create Account
+                </button>
+              </form>
+
+              <div class="social-signup">
+                <p class="text-center text-white mb-3">Or sign up with</p>
+                <button class="btn btn-outline-light btn-social">
+                  <i class="fab fa-google me-2"></i>Continue with Google
+                </button>
+                <button class="btn btn-outline-light btn-social">
+                  <i class="fab fa-github me-2"></i>Continue with GitHub
+                </button>
+              </div>
+
+              <div class="login-link">
+                <p class="text-white mb-2">Already have an account?</p>
+                <a href="login">Sign in here</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div
+      class="modal fade"
+      id="successModal"
+      tabindex="-1"
+      aria-labelledby="successModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title" id="successModalLabel">
+              <i class="fas fa-check-circle me-2"></i>Account Created
+              Successfully!
+            </h5>
+          </div>
+          <div class="modal-body text-center">
+            <i class="fas fa-user-check fa-5x text-success mb-3"></i>
+            <h4>Welcome to Exercise Rep Counter!</h4>
+            <p class="lead">
+              Your account has been created successfully. You can now start
+              tracking your exercise progress.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="window.location.href='dashboard.html'"
+            >
+              <i class="fas fa-arrow-right me-2"></i>Go to Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const form = document.getElementById("signupForm");
+      const password = document.getElementById("password");
+      const confirmPassword = document.getElementById("confirmPassword");
+      const strengthBar = document.getElementById("strengthBar");
+      const passwordMatch = document.getElementById("passwordMatch");
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const agreeTerms = document.getElementById("agreeTerms");
+
+      // Password strength checker
+      password.addEventListener("input", function () {
+        const value = this.value;
+        let strength = 0;
+
+        if (value.length >= 8) strength++;
+        if (/[a-z]/.test(value)) strength++;
+        if (/[A-Z]/.test(value)) strength++;
+        if (/[0-9]/.test(value)) strength++;
+        if (/[^A-Za-z0-9]/.test(value)) strength++;
+
+        strengthBar.className = "password-strength-bar";
+
+        if (strength <= 2) {
+          strengthBar.classList.add("strength-weak");
+        } else if (strength === 3) {
+          strengthBar.classList.add("strength-fair");
+        } else if (strength === 4) {
+          strengthBar.classList.add("strength-good");
+        } else {
+          strengthBar.classList.add("strength-strong");
+        }
+
+        checkFormValidity();
+      });
+
+      // Password match checker
+      confirmPassword.addEventListener("input", function () {
+        if (this.value && password.value) {
+          if (this.value === password.value) {
+            passwordMatch.textContent = "✓ Passwords match";
+            passwordMatch.className = "small mt-1 text-success";
+          } else {
+            passwordMatch.textContent = "✗ Passwords do not match";
+            passwordMatch.className = "small mt-1 text-danger";
+          }
+        } else {
+          passwordMatch.textContent = "";
+        }
+
+        checkFormValidity();
+      });
+
+      // Terms agreement checker
+      agreeTerms.addEventListener("change", checkFormValidity);
+
+      function checkFormValidity() {
+        const isPasswordStrong = password.value.length >= 8;
+        const passwordsMatch =
+          confirmPassword.value === password.value &&
+          confirmPassword.value !== "";
+        const termsAgreed = agreeTerms.checked;
+
+        if (isPasswordStrong && passwordsMatch && termsAgreed) {
+          submitBtn.disabled = false;
+        } else {
+          submitBtn.disabled = true;
+        }
+      }
+
+      // Form submission
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const formData = {
+          first_name: document.getElementById("firstName").value,
+          last_name: document.getElementById("lastName").value,
+          email: document.getElementById("email").value,
+          role: document.getElementById("userRole").value,
+          password: document.getElementById("password").value,
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML =
+          '<i class="fas fa-spinner fa-spin me-2"></i>Creating Account...';
+
+        try {
+          const response = await fetch("/create_user", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
+          });
+
+          if (response.ok) {
+            // Show success modal
+            const successModal = new bootstrap.Modal(
+              document.getElementById("successModal")
+            );
+            successModal.show();
+          } else {
+            const errorData = await response.json();
+            alert(errorData.message || "Signup failed. Please try again.");
+            submitBtn.disabled = false;
+            submitBtn.innerHTML =
+              '<i class="fas fa-user-plus me-2"></i>Create Account';
+          }
+        } catch (err) {
+          alert("Network error. Please try again.");
+          submitBtn.disabled = false;
+          submitBtn.innerHTML =
+            '<i class="fas fa-user-plus me-2"></i>Create Account';
+        }
+      });
+
+      // Social signup buttons
+      document.querySelectorAll(".btn-social").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const provider = this.textContent.includes("Google")
+            ? "Google"
+            : "GitHub";
+
+          this.disabled = true;
+          this.innerHTML = `<i class="fas fa-spinner fa-spin me-2"></i>Connecting to ${provider}...`;
+
+          setTimeout(() => {
+            localStorage.setItem("isLoggedIn", "true");
+            localStorage.setItem(
+              "userEmail",
+              `demo@${provider.toLowerCase()}.com`
+            );
+            localStorage.setItem("userName", `Demo User`);
+            localStorage.setItem("userRole", "student");
+
+            window.location.href = "dashboard.html";
+          }, 2000);
+        });
+      });
+    </script>
+  </body>
+</html>

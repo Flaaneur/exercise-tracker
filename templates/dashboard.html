@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise Rep Counter - Dashboard</title>
+    <link
+      href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    {% include 'componants/navbar.html' %}
+    <!-- Main Content -->
+    <div class="container mt-4">
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-body">
+              <h2 class="card-title">Welcome, Student!</h2>
+              <p class="card-text">
+                Track your exercise progress and improve your form with
+                real-time feedback.
+              </p>
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <a href="exercise?type=pushup" class="btn btn-primary">
+                  <i class="fas fa-dumbbell me-2"></i>Start Push-ups
+                </a>
+                <a href="exercise?type=squat" class="btn btn-success">
+                  <i class="fas fa-dumbbell me-2"></i>Start Squats
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title mb-0">Recent Exercise History</h3>
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="form-label">Filter by Exercise</label>
+                <div id="filterTypeGroup">
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="filterType"
+                      id="filterAll"
+                      value=""
+                      checked
+                    />
+                    <label class="form-check-label" for="filterAll">All</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="filterType"
+                      id="filterPushup"
+                      value="pushup"
+                    />
+                    <label class="form-check-label" for="filterPushup"
+                      >Push-up</label
+                    >
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="filterType"
+                      id="filterSquat"
+                      value="squat"
+                    />
+                    <label class="form-check-label" for="filterSquat"
+                      >Squat</label
+                    >
+                  </div>
+                  <!-- Add more types if needed -->
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Exercise</th>
+                      <th>Reps</th>
+                      <th>Duration</th>
+                    </tr>
+                  </thead>
+                  <tbody id="session-table-body">
+                    <!-- Session rows will be inserted here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-header text-white">
+              <h3 class="card-title mb-0">Exercise Chart</h3>
+              <div class="mb-3">
+                <label for="exerciseSelect" class="form-label"
+                  >Select Exercise</label
+                >
+                <select id="exerciseSelect" class="form-select">
+                  <option value="">-- Select an exercise --</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body">
+              <canvas id="sessionsChart" height="250"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-header bg-success text-white">
+              <h3 class="card-title mb-0">
+                Exercise Summary (Last 7 & 30 Days)
+              </h3>
+            </div>
+            <div class="card-body">
+              <!-- Session Detail Modal -->
+              <div id="summaryContainer"></div>
+              <canvas id="formQualityChart" height="250"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="sessionDetailModal"
+      tabindex="-1"
+      aria-labelledby="sessionDetailModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="sessionDetailModalLabel">
+              Session Details
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <ul class="list-group mb-3" id="sessionDetailList"></ul>
+            <div id="sessionVideoContainer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <h5><i class="fas fa-dumbbell me-2"></i>Exercise Rep Counter</h5>
+            <p>
+              Track your exercise reps and improve your form with real-time
+              feedback.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p>&copy; 2025 Exercise Rep Counter. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+      <div id="dashboard-sessions"></div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/dashboard.js"></script>
+    <!-- Add this inside a <script> tag in dashboard.html -->
+    <script>
+      const filterTypeGroup = document.getElementById("filterTypeGroup");
+      document.addEventListener("DOMContentLoaded", async () => {
+        const response = await fetch("/api/sessions");
+        const sessions = await response.json();
+        const tbody = document.getElementById("session-table-body");
+        const select = document.getElementById("exerciseSelect");
+        const ctx = document.getElementById("sessionsChart").getContext("2d");
+
+        let chart;
+
+        if (!Array.isArray(sessions) || sessions.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5">${
+            sessions.error || "No data"
+          }</td></tr>`;
+          return;
+        }
+
+        // Build map: { exercise_type => array of { timestamp, rep_count } }
+        const typeMap = new Map();
+        // Add after you fetch and process sessions
+        const ROWS_PER_PAGE = 10;
+        let currentPage = 1;
+        let pagedSessions = [];
+
+        function getFilteredSessions() {
+          const selectedRadio = filterTypeGroup.querySelector(
+            'input[name="filterType"]:checked'
+          );
+          const selectedType = selectedRadio ? selectedRadio.value : "";
+          if (!selectedType) return pagedSessions;
+          return pagedSessions.filter((s) => s.exercise_type === selectedType);
+        }
+        function renderTablePage(page) {
+          tbody.innerHTML = "";
+          const filtered = getFilteredSessions();
+          const start = (page - 1) * ROWS_PER_PAGE;
+          const end = start + ROWS_PER_PAGE;
+          filtered.slice(start, end).forEach((s) => {
+            const ts = s.timestamp ? new Date(s.timestamp) : null;
+            const tsLabel = ts ? ts.toLocaleString() : "";
+            const repCount = s.rep_count || 0;
+            const duration = s.duration || 0;
+            const durationStr = formatDuration(duration);
+            const type = s.exercise_type || "Unknown";
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+        <td>${tsLabel}</td>
+        <td>${type}</td>
+        <td>${repCount}</td>
+        <td>${durationStr}</td>
+        `;
+            tbody.appendChild(tr);
+          });
+          renderPagination(filtered.length);
+        }
+
+        function renderPagination(filteredLength) {
+          let pagination = document.getElementById("session-pagination");
+          if (!pagination) {
+            pagination = document.createElement("div");
+            pagination.id = "session-pagination";
+            pagination.className = "d-flex justify-content-center my-3";
+            tbody.parentElement.appendChild(pagination);
+          }
+          const totalPages = Math.ceil(filteredLength / ROWS_PER_PAGE);
+          if (totalPages <= 1) {
+            pagination.innerHTML = "";
+            return;
+          }
+          let html = `<nav><ul class="pagination mb-0">`;
+          for (let i = 1; i <= totalPages; i++) {
+            html += `<li class="page-item${i === currentPage ? " active" : ""}">
+        <a class="page-link" href="#">${i}</a>
+      </li>`;
+          }
+          html += `</ul></nav>`;
+          pagination.innerHTML = html;
+          pagination.querySelectorAll(".page-link").forEach((a, idx) => {
+            a.onclick = (e) => {
+              e.preventDefault();
+              currentPage = idx + 1;
+              renderTablePage(currentPage);
+            };
+          });
+        }
+        filterTypeGroup.addEventListener("change", () => {
+          currentPage = 1;
+          renderTablePage(currentPage);
+        });
+        // After you sort sessions, set pagedSessions and render the first page:
+        pagedSessions = [...sessions].sort(
+          (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
+        );
+        renderTablePage(currentPage);
+        // Build map: { exercise_type => array of { timestamp, rep_count } }
+        sessions.forEach((s) => {
+          if (!typeMap.has(s.exercise_type)) {
+            typeMap.set(s.exercise_type, []);
+          }
+          typeMap.get(s.exercise_type).push({
+            timestamp: s.timestamp
+              ? new Date(s.timestamp).toLocaleString()
+              : "",
+            repCount: s.rep_count || 0,
+          });
+        });
+        // Populate select dropdown
+        for (const type of typeMap.keys()) {
+          const option = document.createElement("option");
+          option.value = type;
+          option.textContent = type;
+          select.appendChild(option);
+        }
+
+        function formatDuration(seconds) {
+          seconds = parseInt(seconds, 10) || 0;
+          const h = Math.floor(seconds / 3600);
+          const m = Math.floor((seconds % 3600) / 60);
+          const s = seconds % 60;
+          let result = "";
+          if (h > 0) result += `${h}h `;
+          if (m > 0 || h > 0) result += `${m}m `;
+          result += `${s}s`;
+          return result.trim();
+        }
+        function updateChartForType(type) {
+          const entries = typeMap.get(type) || [];
+
+          // Only use the 10 latest entries
+          const latestEntries = entries.slice(-10); // get last 10 elements
+
+          const labels = latestEntries.map((e) => e.timestamp);
+          const data = latestEntries.map((e) => e.repCount);
+
+          if (chart) chart.destroy();
+
+          chart = new Chart(ctx, {
+            type: "line",
+            data: {
+              labels,
+              datasets: [
+                {
+                  label: `${type} - Rep Count`,
+                  data,
+                  borderColor: "rgba(75, 192, 192, 1)",
+                  backgroundColor: "rgba(75, 192, 192, 0.2)",
+                  fill: true,
+                  tension: 0.3,
+                },
+              ],
+            },
+            options: {
+              scales: {
+                x: { ticks: { maxRotation: 45, minRotation: 45 } },
+                y: { beginAtZero: true },
+              },
+              plugins: {
+                legend: { display: true },
+                tooltip: { mode: "index", intersect: false },
+              },
+            },
+          });
+        }
+        // On dropdown change
+        select.addEventListener("change", (e) => {
+          const selectedType = e.target.value;
+
+          updateChartForType(selectedType);
+        });
+
+        document.addEventListener("click", function (e) {
+          const btn = e.target.closest(".view-session-btn");
+          if (!btn) return;
+          e.preventDefault();
+
+          const sessionId = btn.getAttribute("data-session-id");
+          // Find the session by _id
+          const session = pagedSessions.find((s) => s._id === sessionId);
+          if (!session) return;
+
+          // Fill modal with session details
+          const detailList = document.getElementById("sessionDetailList");
+          detailList.innerHTML = `
+    <li class="list-group-item"><strong>Date:</strong> ${
+      session.timestamp ? new Date(session.timestamp).toLocaleString() : ""
+    }</li>
+    <li class="list-group-item"><strong>Exercise:</strong> ${
+      session.exercise_type || ""
+    }</li>
+    <li class="list-group-item"><strong>Reps:</strong> ${
+      session.rep_count || 0
+    }</li>
+    <li class="list-group-item"><strong>Duration:</strong> ${formatDuration(
+      session.duration
+    )}</li>
+  `;
+
+          // Show the modal
+          const modal = new bootstrap.Modal(
+            document.getElementById("sessionDetailModal")
+          );
+          modal.show();
+        });
+
+        summarizeLastWeekAndMonth();
+        function summarizeLastWeekAndMonth() {
+          const summary = new Map();
+          const now = new Date();
+          const msPerDay = 24 * 60 * 60 * 1000;
+
+          const start7DaysAgo = new Date(now.getTime() - 7 * msPerDay);
+          const start30DaysAgo = new Date(now.getTime() - 30 * msPerDay);
+
+          sessions.forEach((s) => {
+            if (!s.timestamp || !s.exercise_type) return;
+
+            const date = new Date(s.timestamp);
+            const reps = s.rep_count || 0;
+            const duration = parseInt(s.duration) || 0;
+            const type = s.exercise_type;
+
+            if (!summary.has(type)) {
+              summary.set(type, {
+                last7Days: { reps: 0, duration: 0 },
+                last30Days: { reps: 0, duration: 0 },
+              });
+            }
+
+            if (date >= start7DaysAgo) {
+              summary.get(type).last7Days.reps += reps;
+              summary.get(type).last7Days.duration += duration;
+            }
+
+            if (date >= start30DaysAgo) {
+              summary.get(type).last30Days.reps += reps;
+              summary.get(type).last30Days.duration += duration;
+            }
+          });
+
+          console.log("Reps & Duration Summary - Last 7 & 30 Days:", summary);
+
+          // Render to DOM
+          const container = document.getElementById("summaryContainer");
+          if (container) {
+            for (const [type, stats] of summary.entries()) {
+              container.innerHTML += `
+      <div class="">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title text-primary text-uppercase" >${type}</h5>
+            <table class="table table-sm mb-0">
+              <thead>
+                <tr>
+                  <th>Period</th>
+                  <th>Total Reps</th>
+                  <th>Total Duration</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Last 7 Days</td>
+                  <td>${stats.last7Days.reps}</td>
+                  <td>${formatDuration(stats.last7Days.duration)}</td>
+                </tr>
+                <tr>
+                  <td>Last 30 Days</td>
+                  <td>${stats.last30Days.reps}</td>
+                  <td>${formatDuration(stats.last30Days.duration)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+            }
+
+            container.innerHTML += `</div>`; // Close row
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
